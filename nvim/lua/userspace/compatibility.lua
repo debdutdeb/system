@@ -25,6 +25,9 @@ _G.compat = {
 		["14"] = {
 			["12"] = CompatModules.V1,
 		},
+		["15"] = {
+			["13"] = CompatModules.V1,
+		},
 	},
 
 	modpart = function(self)
@@ -36,14 +39,45 @@ _G.compat = {
 	end,
 
 	---@return boolean
-	check = function()
+	check = function(self)
 		local version = vim.version()
 		if not version then
 			vim.notify("could not detect neovim version, skipping loading plugins", 1)
 			return false
 		end
-		if version.api_level ~= 14 or version.minor ~= 12 then
-			vim.notify("api_level 14 is required for the current config to work, working commit is 70958dae75efc797fe85b29df11fb2ea2ebf9401, debdutdeb/neovim fork, `git clone https://github.com/debdutdeb/neovim && cd neovim && make && ls build/bin`", 1)
+		local supported_keys = vim.tbl_keys(self._compat_table)
+		local supported_minors = {}
+		local supported_api_level_match = false
+		local supported_minor_match = false
+		for _, api_level in ipairs(supported_keys) do
+			if api_level == tostring(self._version.api_level) then
+				supported_api_level_match = true
+			end
+			for minor, _ in pairs(self._compat_table[api_level]) do
+				table.insert(supported_minors, minor) -- not a set so duplicates can exist
+				if minor == tostring(self._version.minor) then
+					supported_minor_match = true
+					break
+				end
+			end
+			if supported_api_level_match and supported_minor_match then
+				break
+			end
+		end
+		if not supported_api_level_match then
+			local supported_string = ""
+			for _, x in ipairs(supported_keys) do
+				supported_string = supported_string .. x .. ", "
+			end
+			vim.notify("api_level ".. self._version.api_level .. " is not supported, supported ones are " .. supported_string, 1)
+			return false
+		end
+		if not supported_minor_match then 
+			local supported_string = ""
+			for _, x in ipairs(supported_minors) do
+				supported_string = supported_string .. x .. ", "
+			end
+			vim.notify("minor ".. self._version.minor .. " is not supported, supported ones are " .. supported_string, 1)
 			return false
 		end
 		return true
