@@ -169,6 +169,7 @@ pack_add({
         version = "v2.1.1",
         name = "surround",
     },
+	"esmuellert/codediff.nvim",
 
     
 	colorscheme({ src = 'savq/melange-nvim', name = "melange", }, false),
