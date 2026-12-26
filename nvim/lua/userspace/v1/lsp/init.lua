@@ -34,7 +34,7 @@ local language_servers = {
 		autostart = true,
 	},
 	gopls = {
-		autostart = false,
+		autostart = true,
 	},
 	tsc = {
 		autostart = false,
@@ -55,6 +55,7 @@ local language_servers = {
 	tofu = {
 		autostart = true,
 	},
+	rust_analyzer = { autostart = true },
 }
 
 vim.treesitter.language.register('yaml', 'yaml.ansible') -- make it load on ansible files

@@ -387,3 +387,8 @@ y = 6
 action = "ToggleFullscreen"
 key = "Enter"
 mods = "Super | Command"
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
