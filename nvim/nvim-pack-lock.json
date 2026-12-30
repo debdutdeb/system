@@ -33,6 +33,10 @@
       "rev": "98d9cb5c2c38532bd9bdb481067b20fea8f32e90",
       "src": "https://github.com/saadparwaiz1/cmp_luasnip"
     },
+    "codediff.nvim": {
+      "rev": "5e9cbc13c5b542813a43217cb2d8d4cd30854899",
+      "src": "https://github.com/esmuellert/codediff.nvim"
+    },
     "fugitive": {
       "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
       "src": "https://github.com/tpope/vim-fugitive"
@@ -48,6 +52,10 @@
     "hybrid": {
       "rev": "0eafd5f0e1223073bdc7c02aedfd85bff029aa5c",
       "src": "https://github.com/HoNamDuong/hybrid.nvim"
+    },
+    "lean.nvim": {
+      "rev": "22a6cf97b18b10c04cff1d1f48c777c12f26cd98",
+      "src": "https://github.com/Julian/lean.nvim"
     },
     "lsp_signature.nvim": {
       "rev": "b7ace9ddb1640ce266012a45a672dfdaedfa5ec6",

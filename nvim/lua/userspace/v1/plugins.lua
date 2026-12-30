@@ -258,6 +258,7 @@ pack_add({
 			}
 		end,
 	},
+	"Julian/lean.nvim",
 })
 
 require("chaos").setup_commands()
@@ -281,3 +282,4 @@ compat:require'git'
 
 require "claudecode".setup {}
 
+compat:require 'lean'
